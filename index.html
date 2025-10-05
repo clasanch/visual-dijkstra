@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Visualizador de Algoritmos de Caminos - Tres Algoritmos</title>
+    <title>BMSSP Algorithm Visualizer</title>
     <style>
         * {
             margin: 0;
@@ -177,7 +177,7 @@
             background: #f1c40f;
         }
         
-        .cell.visited.enhanced {
+        .cell.visited.bmssp {
             background: #ff6b6b;
         }
         
@@ -189,7 +189,7 @@
             background: #e67e22;
         }
         
-        .cell.path.enhanced {
+        .cell.path.bmssp {
             background: #4ecdc4;
         }
         
@@ -276,31 +276,31 @@
 </head>
 <body>
     <header>
-        <h1>Visualizador de Algoritmos de Caminos</h1>
-        <div class="subtitle">Dijkstra vs A* vs BMSSP - Comparación en tiempo real</div>
+        <h1>BMSSP Algorithm Visualizer</h1>
+        <div class="subtitle">A Real-time Comparison with Dijkstra and A*</div>
     </header>
     
     <div class="container">
         <div class="control-panel">
             <div class="instructions">
-                <p><strong>Instrucciones:</strong></p>
-                <p>1. Selecciona el punto de inicio (clic izquierdo) y destino (clic derecho)</p>
-                <p>2. Dibuja obstáculos manteniendo presionado el ratón</p>
-                <p>3. Haz clic en "Iniciar Visualización" para ver los tres algoritmos en acción</p>
+                <p><strong>Instructions:</strong></p>
+                <p>1. Select the start (left-click) and end (right-click) points</p>
+                <p>2. Draw walls by holding down the mouse button</p>
+                <p>3. Click "Start Visualization" to see the three algorithms in action</p>
             </div>
             
             <div class="legend">
                 <div class="legend-item">
                     <div class="legend-color" style="background-color: #2ecc71;"></div>
-                    <span>Inicio</span>
+                    <span>Start</span>
                 </div>
                 <div class="legend-item">
                     <div class="legend-color" style="background-color: #e74c3c;"></div>
-                    <span>Destino</span>
+                    <span>End</span>
                 </div>
                 <div class="legend-item">
                     <div class="legend-color" style="background-color: #34495e;"></div>
-                    <span>Obstáculo</span>
+                    <span>Wall</span>
                 </div>
                 <div class="legend-item">
                     <div class="legend-color" style="background-color: #1abc9c;"></div>
@@ -312,33 +312,33 @@
                 </div>
                 <div class="legend-item">
                     <div class="legend-color" style="background-color: #ff6b6b;"></div>
-                    <span>Enhanced</span>
+                    <span>BMSSP</span>
                 </div>
                 <div class="legend-item">
                     <div class="legend-color" style="background-color: #8e44ad;"></div>
-                    <span>Camino Dijkstra</span>
+                    <span>Dijkstra Path</span>
                 </div>
                 <div class="legend-item">
                     <div class="legend-color" style="background-color: #e67e22;"></div>
-                    <span>Camino A*</span>
+                    <span>A* Path</span>
                 </div>
                 <div class="legend-item">
                     <div class="legend-color" style="background-color: #4ecdc4;"></div>
-                    <span>Camino Enhanced</span>
+                    <span>BMSSP Path</span>
                 </div>
             </div>
             
             <div class="controls">
-                <button id="startBtn">Iniciar Visualización</button>
-                <button id="clearBtn">Limpiar Todo</button>
-                <button id="clearWallsBtn">Limpiar Obstáculos</button>
-                <button id="randomBtn">Obstáculos Aleatorios</button>
+                <button id="startBtn">Start Visualization</button>
+                <button id="clearBtn">Clear All</button>
+                <button id="clearWallsBtn">Clear Walls</button>
+                <button id="randomBtn">Random Walls</button>
             </div>
             
             <div class="speed-control">
-                <span>Velocidad:</span>
+                <span>Speed:</span>
                 <input type="range" id="speedSlider" min="1" max="20" value="15">
-                <span id="speedValue">Rápido</span>
+                <span id="speedValue">Fast</span>
             </div>
         </div>
         
@@ -350,39 +350,39 @@
         
         <div class="results">
             <div class="algo-result" id="dijkstraResult">
-                <div class="algo-title">Dijkstra Clásico</div>
-                <div class="stats">Tiempo: <span id="dijkstraTime">0 ms</span></div>
-                <div class="stats">Visitadas: <span id="dijkstraVisited">0</span></div>
-                <div class="stats">Longitud: <span id="dijkstraLength">0</span></div>
+                <div class="algo-title">Classic Dijkstra</div>
+                <div class="stats">Time: <span id="dijkstraTime">0 ms</span></div>
+                <div class="stats">Visited: <span id="dijkstraVisited">0</span></div>
+                <div class="stats">Length: <span id="dijkstraLength">0</span></div>
             </div>
             
             <div class="algo-result" id="astarResult">
                 <div class="algo-title">A* Search</div>
-                <div class="stats">Tiempo: <span id="astarTime">0 ms</span></div>
-                <div class="stats">Visitadas: <span id="astarVisited">0</span></div>
-                <div class="stats">Longitud: <span id="astarLength">0</span></div>
+                <div class="stats">Time: <span id="astarTime">0 ms</span></div>
+                <div class="stats">Visited: <span id="astarVisited">0</span></div>
+                <div class="stats">Length: <span id="astarLength">0</span></div>
             </div>
             
-            <div class="algo-result" id="enhancedResult">
+            <div class="algo-result" id="bmsspResult">
                 <div class="algo-title">BMSSP</div>
-                <div class="stats">Tiempo: <span id="enhancedTime">0 ms</span></div>
-                <div class="stats">Visitadas: <span id="enhancedVisited">0</span></div>
-                <div class="stats">Longitud: <span id="enhancedLength">0</span></div>
+                <div class="stats">Time: <span id="bmsspTime">0 ms</span></div>
+                <div class="stats">Visited: <span id="bmsspVisited">0</span></div>
+                <div class="stats">Length: <span id="bmsspLength">0</span></div>
             </div>
         </div>
         
         <div class="explanation">
-            <p><strong>BMSSP (Basado en arXiv:2504.17033):</strong> Usa bucketing logarítmico y exploración por regiones para reducir las operaciones de heap, logrando complejidad O(m log^(2/3) n) vs O(m log n) del Dijkstra clásico.</p>
-            <p><strong>Nota:</strong> En grids pequeños la diferencia puede ser mínima, pero se aprecia mejor en laberintos complejos con muchos obstáculos.</p>
+            <p><strong>BMSSP (Based on arXiv:2504.17033):</strong> Uses logarithmic bucketing and region-based exploration to reduce heap operations, achieving O(m log^(2/3) n) complexity versus the classic Dijkstra's O(m log n).</p>
+            <p><strong>Note:</strong> On small grids, the difference may be minimal, but it is more noticeable in complex mazes with many obstacles.</p>
         </div>
     </div>
     
     <footer>
-        <p>Visualización de tres algoritmos de búsqueda de caminos | BMSSP basado en investigación de 2025</p>
+        <p>A visualization of three pathfinding algorithms | BMSSP based on 2025 research</p>
     </footer>
 
     <script>
-        // Configuración
+        // Configuration
         const ROWS = 40;
         const COLS = 40;
         const START_COLOR = '#2ecc71';
@@ -390,12 +390,12 @@
         const WALL_COLOR = '#34495e';
         const VISITED_DIJKSTRA = '#1abc9c';
         const VISITED_ASTAR = '#f1c40f';
-        const VISITED_ENHANCED = '#ff6b6b';
+        const VISITED_BMSSP = '#ff6b6b';
         const PATH_DIJKSTRA = '#8e44ad';
         const PATH_ASTAR = '#e67e22';
-        const PATH_ENHANCED = '#4ecdc4';
+        const PATH_BMSSP = '#4ecdc4';
         
-        // Variables de estado
+        // State variables
         let grid = [];
         let startNode = null;
         let endNode = null;
@@ -404,26 +404,26 @@
         let animationSpeed = 15;
         let dijkstraAnimation = [];
         let astarAnimation = [];
-        let enhancedAnimation = [];
+        let bmsspAnimation = [];
         let dijkstraPath = [];
         let astarPath = [];
-        let enhancedPath = [];
+        let bmsspPath = [];
         let dijkstraVisitedCount = 0;
         let astarVisitedCount = 0;
-        let enhancedVisitedCount = 0;
+        let bmsspVisitedCount = 0;
         let dijkstraTime = 0;
         let astarTime = 0;
-        let enhancedTime = 0;
+        let bmsspTime = 0;
         let animationRunning = false;
         
-        // Inicialización
+        // Initialization
         document.addEventListener('DOMContentLoaded', () => {
             createGrid();
             setupEventListeners();
             updateSpeed();
         });
         
-        // Crear la cuadrícula
+        // Create the grid
         function createGrid() {
             const gridElement = document.getElementById('grid');
             gridElement.innerHTML = '';
@@ -449,7 +449,7 @@
                 }
             }
             
-            // Establecer nodos iniciales
+            // Set initial nodes
             startNode = grid[5][5];
             endNode = grid[ROWS - 6][COLS - 6];
             startNode.isStart = true;
@@ -459,7 +459,7 @@
             updateCellAppearance(endNode);
         }
         
-        // Configurar event listeners
+        // Set up event listeners
         function setupEventListeners() {
             const gridElement = document.getElementById('grid');
             gridElement.addEventListener('mousedown', handleMouseDown);
@@ -474,14 +474,14 @@
             document.getElementById('speedSlider').addEventListener('input', updateSpeed);
         }
         
-        // Manejar evento mouse down
+        // Handle mouse down event
         function handleMouseDown(e) {
             if (animationRunning) return;
             
             const cell = getCellFromEvent(e);
             if (!cell) return;
             
-            if (e.button === 0) { // Clic izquierdo
+            if (e.button === 0) { // Left click
                 if (!cell.isStart && !cell.isEnd) {
                     if (startNode) {
                         startNode.isStart = false;
@@ -493,7 +493,7 @@
                     startNode = cell;
                     updateCellAppearance(cell);
                 }
-            } else if (e.button === 2) { // Clic derecho
+            } else if (e.button === 2) { // Right click
                 if (!cell.isStart && !cell.isEnd) {
                     if (endNode) {
                         endNode.isEnd = false;
@@ -550,7 +550,7 @@
             const speedValue = document.getElementById('speedValue');
             animationSpeed = parseInt(slider.value);
             
-            const speeds = ['Muy lento', 'Lento', 'Normal', 'Rápido', 'Muy rápido'];
+            const speeds = ['Very Slow', 'Slow', 'Normal', 'Fast', 'Very Fast'];
             const speedIndex = Math.min(Math.floor(animationSpeed / 4), 4);
             speedValue.textContent = speeds[speedIndex];
         }
@@ -618,15 +618,15 @@
             document.getElementById('astarVisited').textContent = '0';
             document.getElementById('astarLength').textContent = '0';
             
-            document.getElementById('enhancedTime').textContent = '0 ms';
-            document.getElementById('enhancedVisited').textContent = '0';
-            document.getElementById('enhancedLength').textContent = '0';
+            document.getElementById('bmsspTime').textContent = '0 ms';
+            document.getElementById('bmsspVisited').textContent = '0';
+            document.getElementById('bmsspLength').textContent = '0';
             
             document.getElementById('comparison').textContent = '';
             
             document.getElementById('dijkstraResult').classList.remove('winner');
             document.getElementById('astarResult').classList.remove('winner');
-            document.getElementById('enhancedResult').classList.remove('winner');
+            document.getElementById('bmsspResult').classList.remove('winner');
         }
         
         function startVisualization() {
@@ -635,17 +635,17 @@
             resetGrid();
             resetResults();
             
-            // Ejecutar los tres algoritmos
+            // Run the three algorithms
             runDijkstra();
             runAStar();
-            runEnhancedDijkstra();
+            runBmssp();
             
-            // Mostrar tiempos inmediatamente
+            // Display times immediately
             document.getElementById('dijkstraTime').textContent = `${dijkstraTime.toFixed(2)} ms`;
             document.getElementById('astarTime').textContent = `${astarTime.toFixed(2)} ms`;
-            document.getElementById('enhancedTime').textContent = `${enhancedTime.toFixed(2)} ms`;
+            document.getElementById('bmsspTime').textContent = `${bmsspTime.toFixed(2)} ms`;
             
-            // Iniciar animación
+            // Start animation
             animationRunning = true;
             document.getElementById('startBtn').disabled = true;
             
@@ -663,7 +663,7 @@
             }
         }
         
-        // Dijkstra clásico
+        // Classic Dijkstra
         function runDijkstra() {
             const startTime = performance.now();
             
@@ -770,8 +770,8 @@
             astarTime = performance.now() - startTime;
         }
         
-        // BMSSP - Implementación basada en arXiv:2504.17033
-        function runEnhancedDijkstra() {
+        // BMSSP - Implementation based on arXiv:2504.17033
+        function runBmssp() {
             const startTime = performance.now();
             
             const distances = Array(ROWS).fill().map(() => Array(COLS).fill(Infinity));
@@ -788,8 +788,8 @@
             distances[startNode.row][startNode.col] = 0;
             buckets[0].push(startNode);
             
-            enhancedAnimation = [];
-            enhancedVisitedCount = 0;
+            bmsspAnimation = [];
+            bmsspVisitedCount = 0;
             
             // Region-based processing optimization
             const processedRegions = new Set();
@@ -803,10 +803,10 @@
                     if (visited[currentNode.row][currentNode.col]) continue;
                     
                     visited[currentNode.row][currentNode.col] = true;
-                    enhancedVisitedCount++;
+                    bmsspVisitedCount++;
                     
                     if (!currentNode.isStart && !currentNode.isEnd) {
-                        enhancedAnimation.push(currentNode);
+                        bmsspAnimation.push(currentNode);
                     }
                     
                     if (currentNode === endNode) break;
@@ -860,8 +860,8 @@
                 }
             }
             
-            enhancedPath = reconstructPath(prevNodes, startNode, endNode);
-            enhancedTime = performance.now() - startTime;
+            bmsspPath = reconstructPath(prevNodes, startNode, endNode);
+            bmsspTime = performance.now() - startTime;
         }
         
         function heuristic(nodeA, nodeB) {
@@ -904,15 +904,15 @@
         function animateAlgorithms() {
             const dijkstraCells = [...dijkstraAnimation];
             const astarCells = [...astarAnimation];
-            const enhancedCells = [...enhancedAnimation];
+            const bmsspCells = [...bmsspAnimation];
             
             const dijkstraPathCells = [...dijkstraPath];
             const astarPathCells = [...astarPath];
-            const enhancedPathCells = [...enhancedPath];
+            const bmsspPathCells = [...bmsspPath];
             
             let dijkstraPathStarted = false;
             let astarPathStarted = false;
-            let enhancedPathStarted = false;
+            let bmsspPathStarted = false;
             
             function animateStep() {
                 // Animar Dijkstra
@@ -938,18 +938,18 @@
                 }
                 
                 // Animar BMSSP
-                if (enhancedCells.length > 0) {
-                    const cell = enhancedCells.shift();
+                if (bmsspCells.length > 0) {
+                    const cell = bmsspCells.shift();
                     if (!cell.isStart && !cell.isEnd) {
-                        cell.element.classList.add('visited', 'enhanced');
+                        cell.element.classList.add('visited', 'bmssp');
                     }
-                } else if (!enhancedPathStarted) {
-                    enhancedPathStarted = true;
-                    animatePath(enhancedPathCells, 'enhanced');
+                } else if (!bmsspPathStarted) {
+                    bmsspPathStarted = true;
+                    animatePath(bmsspPathCells, 'bmssp');
                 }
                 
                 // Verificar si todos los algoritmos han terminado
-                if (dijkstraPathStarted && astarPathStarted && enhancedPathStarted) {
+                if (dijkstraPathStarted && astarPathStarted && bmsspPathStarted) {
                     // Actualizar resultados
                     document.getElementById('dijkstraVisited').textContent = dijkstraVisitedCount;
                     document.getElementById('dijkstraLength').textContent = dijkstraPath.length;
@@ -957,15 +957,15 @@
                     document.getElementById('astarVisited').textContent = astarVisitedCount;
                     document.getElementById('astarLength').textContent = astarPath.length;
                     
-                    document.getElementById('enhancedVisited').textContent = enhancedVisitedCount;
-                    document.getElementById('enhancedLength').textContent = enhancedPath.length;
+                    document.getElementById('bmsspVisited').textContent = bmsspVisitedCount;
+                    document.getElementById('bmsspLength').textContent = bmsspPath.length;
                     
-                    // Determinar ganador
+                    // Determine winner
                     let winnerText = '';
                     const paths = [
                         { name: 'Dijkstra', length: dijkstraPath.length, element: 'dijkstraResult' },
                         { name: 'A*', length: astarPath.length, element: 'astarResult' },
-                        { name: 'Enhanced', length: enhancedPath.length, element: 'enhancedResult' }
+                        { name: 'BMSSP', length: bmsspPath.length, element: 'bmsspResult' }
                     ];
                     
                     const validPaths = paths.filter(p => p.length > 0);
@@ -975,25 +975,25 @@
                         const winners = validPaths.filter(p => p.length === minLength);
                         
                         if (winners.length === 1) {
-                            winnerText = `${winners[0].name} encontró el camino más corto (${minLength})`;
+                            winnerText = `${winners[0].name} found the shortest path (${minLength})`;
                             document.getElementById(winners[0].element).classList.add('winner');
                         } else {
                             const winnerNames = winners.map(w => w.name).join(', ');
-                            winnerText = `Empate entre ${winnerNames} (longitud ${minLength})`;
+                            winnerText = `Tie between ${winnerNames} (length ${minLength})`;
                             winners.forEach(w => document.getElementById(w.element).classList.add('winner'));
                         }
                         
-                        // Agregar información sobre eficiencia
-                        const minVisited = Math.min(dijkstraVisitedCount, astarVisitedCount, enhancedVisitedCount);
+                        // Add efficiency information
+                        const minVisited = Math.min(dijkstraVisitedCount, astarVisitedCount, bmsspVisitedCount);
                         const mostEfficient = [
                             { name: 'Dijkstra', visited: dijkstraVisitedCount },
                             { name: 'A*', visited: astarVisitedCount },
-                            { name: 'Enhanced', visited: enhancedVisitedCount }
+                            { name: 'BMSSP', visited: bmsspVisitedCount }
                         ].find(a => a.visited === minVisited);
                         
-                        winnerText += ` | ${mostEfficient.name} fue el más eficiente (${minVisited} celdas visitadas)`;
+                        winnerText += ` | ${mostEfficient.name} was the most efficient (${minVisited} cells visited)`;
                     } else {
-                        winnerText = 'Ningún algoritmo encontró un camino';
+                        winnerText = 'No algorithm found a path';
                     }
                     
                     document.getElementById('comparison').textContent = winnerText;
